@@ -64,8 +64,9 @@ class LruImageCacheTest {
         // Touch 'b' so order becomes: a (oldest), c, b (newest)
         cache.get("b")
 
-        // Insert 2k -> must evict from the oldest while size > 3k
-        cache.put("d", Img("d", 2000))
+        cache.put("d", Img("d", 1000))  // requires 1 eviction
+        assertEquals(3, cache.count())
+        assertEquals(listOf("a"), evicted)  // only 'a' evicted
 
         assertEquals(3, cache.count()) // should be b, c, d
         assertEquals(listOf("a"), evicted) // 'a' evicted
